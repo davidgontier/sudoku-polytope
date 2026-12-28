@@ -7,7 +7,7 @@ How hard is a Sudoku? Here is an answer with linear programming, and a very hard
 
 ![The hardest puzzle](figures/fig3_hardest.png)
 
-*Left: the puzzle. Right: the candidates which are left when our method is stuck. The false ones are in blue. There are 207 of them, a record for this measure. We call this puzzle **Funny Bone**: the human body has 206 bones, and this is the 207th.*
+*Left: the puzzle. Right: the candidates which are left when our method is stuck. The false ones are in blue. There are 207 of them, a record for this measure. We call this puzzle **Funny Bone** (the human body has 206 bones...)*
 
 David Gontier wrote the initial code in 2014. It was entirely rewritten by Claude Opus 5.6 in 2026, which also added the score and the search.
 
@@ -63,13 +63,7 @@ The two lists of the forum (2011 and 2019) were collected by the players in the 
 | 145 | 91 | `57....9..........8.1.........168..4......28.9..2.9416.....2.....6.9.82.4...41.6..` | Loki |
 | 0 | 0 | `8..........36......7..9.2...5...7.......457.....1...3...1....68..85...1..9....4..` | Everest (level 2) |
 
-The pair score is explained below. More puzzles are in [`data/hardest.csv`](data/hardest.csv).
-
-![Scores](figures/fig2_scores.png)
-
-*Scores of the puzzles of level 3, in a sample of 1000 puzzles of the forum (2019, rating above 11).*
-
-Funny Bone is not in the list of the [Sudoku Players' Forum](https://forum.sudoked.com/viewtopic.php?t=6539) of May 2019 (2.1 million puzzles). The largest score in this list is 206.
+The pair score is explained below. More puzzles are in [`data/hardest.csv`](data/hardest.csv). Funny Bone is not in the list of the [Sudoku Players' Forum](https://forum.sudoked.com/viewtopic.php?t=6539) of May 2019 (2.1 million puzzles). The largest score in this list is 206.
 
 We do not know if 207 is the maximum.
 
