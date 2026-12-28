@@ -7,7 +7,7 @@ How hard is a Sudoku? Here is an answer with linear programming, and a very hard
 
 ![The hardest puzzle](figures/fig3_hardest.png)
 
-*Left: the puzzle. Right: the candidates which are left when our method is stuck. The false ones are in blue. There are 207 of them, a record for this measure.*
+*Left: the puzzle. Right: the candidates which are left when our method is stuck. The false ones are in blue. There are 207 of them, a record for this measure. We call this puzzle **Funny Bone**: the human body has 206 bones, and this is the 207th.*
 
 David Gontier wrote the initial code in 2014. It was entirely rewritten by Claude Opus 5.6 in 2026, which also added the score and the search.
 
@@ -53,7 +53,7 @@ The two lists of the forum (2011 and 2019) were collected by the players in the 
 
 | Score | Pair score | Puzzle | |
 |---|---|---|---|
-| **207** | 0 | `..............1..2..3.4..5....6....7..4.3..9...9.5..8...54..8.9.3.....4.....8..1.` | found here |
+| **207** | 0 | `..............1..2..3.4..5....6....7..4.3..9...9.5..8...54..8.9.3.....4.....8..1.` | **Funny Bone** (found here) |
 | 206 | 0 | `........1.....2..3.34.1..5........4..46.5.1..7....8........5......9..56..65.3...4` | forum |
 | 205 | 0 | `..3......4...8..36..8...1...4..6..73...9..........2..5..4.7..686........7..6..5..` | forum |
 | 187 | 0 | `........3..1..56...9..4..7......9.5.7.......8.5.4.2....8..2..9...35..1..6........` | Fata Morgana |
@@ -69,7 +69,7 @@ The pair score is explained below. More puzzles are in [`data/hardest.csv`](data
 
 *Scores of the puzzles of level 3, in a sample of 1000 puzzles of the forum (2019, rating above 11).*
 
-Our new puzzle 207 is not in the lists of the [Sudoku Players' Forum](https://forum.sudoked.com/viewtopic.php?t=6539) of 2019 (2.1 million puzzles). Their largest score is 206.
+Funny Bone is not in the list of the [Sudoku Players' Forum](https://forum.sudoked.com/viewtopic.php?t=6539) of May 2019 (2.1 million puzzles). The largest score in this list is 206.
 
 We do not know if 207 is the maximum.
 
@@ -81,7 +81,7 @@ $$ m_{c,d} = \max_{x \in P} \ (x_c + x_d). $$
 
 If $m_{c,d} < 2$, then $c$ and $d$ are not both true, and we can add the inequality $x_c + x_d \le 1$. This gives a smaller polytope, and we start again. The **pair score** is the number of false candidates which are left at the end.
 
-This is much stronger (and much longer to compute). Our puzzle 207 is solved after one round. Actually, it is the same for all the 48 766 puzzles of the forum in 2019 with a rating above 11.
+This is much stronger (and much longer to compute). Funny Bone is solved after one round. Actually, it is the same for all the 48 766 puzzles of the forum in 2019 with a rating above 11.
 
 The first puzzle that we found which resists is **Loki**, created by mith (Philip Newman) in 2022: 91 false candidates are left. This is related to the work of Denis Berthier [2, 3]. He classifies the puzzles by their *T&E-depth*: the number of nested assumptions which are needed to solve them by trial and error, when the only other rules are the unique candidate and the unique position. He noticed that Loki has depth 3, while all the puzzles known before had depth at most 2. His repository [4] contains 158 276 puzzles of depth 3, all found by mith. We computed their pair scores, and the largest one is **110**. We do not know if 110 is the maximum.
 
@@ -108,7 +108,7 @@ difficulty(".......39.....1..5..3.5.8....8.9...6.7...2...1..4.......9.8..5..2...
 # Difficulty(level=3, score=180, rounds=2, first=180)
 ```
 
-For the puzzle 207, we started from 5 898 puzzles of the forum, and expanded 1 112 puzzles in about 80 minutes on two cores. This gives about 2 million neighbors. The script `search_hardest.py` starts from the ones in `data/hardest.csv`. Can you find 208?
+To find Funny Bone, we started from 5 898 puzzles of the forum, and expanded 1 112 puzzles in about 80 minutes on two cores. This gives about 2 million neighbors. The script `search_hardest.py` starts from the ones in `data/hardest.csv`. Can you find 208?
 
 | File | Content |
 |---|---|

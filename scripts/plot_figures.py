@@ -66,7 +66,6 @@ def plot_scores(statistics, hardest):
     counts, _, _ = ax.hist(scores, np.arange(132, top + 5, 4), color=LEVELS[1], rwidth=0.88)
     height = counts.max()
     famous = [r for r in hardest if r["name"] and int(r["score"]) > 0]
-    famous.append({"name": "Found here", "score": top})
     for n, row in enumerate(sorted(famous, key=lambda r: int(r["score"]))):
         score, y = int(row["score"]), height * (1.12 + 0.1 * n)
         ax.plot([score, score], [0, y], color=INK, linewidth=0.8)
